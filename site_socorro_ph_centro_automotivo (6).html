@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PH Centro Automotivo | Socorro para Veículos</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+margin:0;
+padding:0;
+background:#f5f5f5;
+}
+
+header{
+background:black;
+color:white;
+padding:30px 20px;
+text-align:center;
+}
+
+.hero{
+padding:60px 20px;
+text-align:center;
+background:#111;
+color:white;
+}
+
+.btn{
+display:inline-block;
+margin:10px;
+padding:15px 25px;
+background:#f4b400;
+color:black;
+text-decoration:none;
+font-weight:bold;
+border-radius:6px;
+cursor:pointer;
+}
+
+.section{
+padding:40px 20px;
+text-align:center;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.review{
+background:#fff;
+padding:15px;
+margin:10px auto;
+max-width:500px;
+border-radius:8px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+text-align:left;
+}
+
+footer{
+background:black;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px 20px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<img src="ph-logo.jpg" alt="PH Centro Automotivo" style="max-width:420px;width:100%;display:block;margin:0 auto 10px auto;">
+<p style="color:#ddd;font-size:18px;margin:0;">Socorro rápido para veículos quebrados na rodovia</p>
+</header>
+
+<section class="hero">
+<h2>Seu carro quebrou?</h2>
+<p>Nós vamos até você e levamos seu veículo até nossa oficina.</p>
+
+<a class="btn" href="tel:+5519998022219">Ligar Agora</a>
+<a class="btn" href="https://wa.me/5519998022219">WhatsApp</a>
+<a class="btn" onclick="enviarLocalizacao()">Enviar minha localização</a>
+</section>
+
+<section class="section">
+<h2>Quem Somos</h2>
+<p>
+Somos uma empresa de mecânica automotiva especializada em socorro para veículos com problemas na estrada ou na cidade.
+Nossa equipe irá até o local buscar seu veículo e o levará até nossa oficina, para assim realizarmos o diagnóstico e o reparo necessário.
+</p>
+</section>
+
+<section class="section">
+<h2>Nossos Serviços</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>Socorro Mecânico</h3>
+<p>Atendimento rápido para veículos com problemas.</p>
+</div>
+
+<div class="card">
+<h3>Diagnóstico</h3>
+<p>Análise completa para identificar o problema.</p>
+</div>
+
+<div class="card">
+<h3>Manutenção</h3>
+<p>Serviços completos de mecânica automotiva.</p>
+</div>
+
+<div class="card">
+<h3>Revisão</h3>
+<p>Revisão preventiva para evitar problemas.</p>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<h2>Avaliações dos Clientes</h2>
+
+<div style="max-width:500px;margin:0 auto 30px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+
+<input id="nomeCliente" placeholder="Seu nome" style="width:100%;padding:10px;margin-bottom:10px;border-radius:6px;border:1px solid #ccc">
+
+<select id="notaCliente" style="width:100%;padding:10px;margin-bottom:10px;border-radius:6px;border:1px solid #ccc">
+<option value="5">⭐️⭐️⭐️⭐️⭐️ Excelente</option>
+<option value="4">⭐️⭐️⭐️⭐️ Muito bom</option>
+<option value="3">⭐️⭐️⭐️ Bom</option>
+<option value="2">⭐️⭐️ Ruim</option>
+<option value="1">⭐️ Péssimo</option>
+</select>
+
+<textarea id="comentarioCliente" placeholder="Deixe seu comentário" style="width:100%;padding:10px;margin-bottom:10px;border-radius:6px;border:1px solid #ccc"></textarea>
+
+<button onclick="enviarAvaliacao()" class="btn" style="width:100%;">Enviar Avaliação</button>
+
+</div>
+
+<div id="listaAvaliacoes"></div>
+</section>
+
+<section class="section">
+<h2>Preços dos Serviços</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>Socorro Mecânico</h3>
+<p>A partir de <strong>R$150</strong></p>
+</div>
+
+<div class="card">
+<h3>Diagnóstico do Veículo</h3>
+<p>A partir de <strong>R$250</strong></p>
+</div>
+
+<div class="card">
+<h3>Revisão Básica</h3>
+<p>A partir de <strong>R$120</strong></p>
+</div>
+
+<div class="card">
+<h3>Atendimento na Rodovia</h3>
+<p>A partir de <strong>R$200</strong></p>
+</div>
+
+</div>
+
+<p style="margin-top:20px;color:#555;">*Valores podem variar dependendo da distância e do tipo de veículo.</p>
+
+</section>
+
+<section class="section">
+<h2>Localização</h2>
+<iframe
+src="https://www.google.com/maps?q=Av.%20dos%20Trabalhadores%20171B%20Jardim%20Rosseti&output=embed"
+width="100%"
+height="300"
+style="border:0;">
+</iframe>
+</section>
+
+<section class="section">
+<h2>Formas de Pagamento</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>PIX</h3>
+<p>Pagamento rápido e seguro via Pix.</p>
+</div>
+
+<div class="card">
+<h3>Cartão de Débito</h3>
+<p>Aceitamos pagamento no débito.</p>
+</div>
+
+<div class="card">
+<h3>Cartão de Crédito</h3>
+<p>Parcelamento disponível no crédito ate 5x sem juros.</p>
+</div>
+
+<div class="card">
+<h3>Dinheiro</h3>
+<p>Pagamento em dinheiro no local.</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>PH Centro Automotivo</p>
+<p>Horário de funcionamento: 08:00 às 18:00</p>
+<p>Status: <span id="statusFuncionamento">Verificando...</span></p>
+<p>WhatsApp: (19) 99802-2219</p>
+<p>Av. dos Trabalhadores, 171B - Jardim Rosseti</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5519998022219">WhatsApp</a>
+
+<script>
+
+function enviarLocalizacao(){
+if(!navigator.geolocation){
+ alert("Seu navegador não suporta localização.");
+ return;
+}
+
+navigator.geolocation.getCurrentPosition(
+function(position){
+
+const lat = position.coords.latitude;
+const lon = position.coords.longitude;
+const precisao = Math.round(position.coords.accuracy);
+
+// link mais preciso do Google Maps
+const linkMapa = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+
+const mensagem = `Olá, preciso de socorro para meu veículo.
+Minha localização aproximada: ${linkMapa}
+Precisão do GPS: ${precisao} metros.`;
+
+const telefone = "5519998022219";
+
+window.open(`https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`);
+
+},
+function(erro){
+ alert("Não foi possível obter sua localização. Verifique se o GPS está ativado.");
+},
+{
+ enableHighAccuracy: true,
+ timeout: 10000,
+ maximumAge: 0
+}
+);
+}
+
+function enviarAvaliacao(){
+
+var nome = document.getElementById("nomeCliente").value;
+var nota = document.getElementById("notaCliente").value;
+var comentario = document.getElementById("comentarioCliente").value;
+
+if(nome === "" || comentario === ""){
+alert("Preencha seu nome e comentário.");
+return;
+}
+
+var avaliacao = {nome:nome,nota:nota,comentario:comentario};
+
+var avaliacoes = JSON.parse(localStorage.getItem("avaliacoesPH")) || [];
+
+avaliacoes.push(avaliacao);
+
+localStorage.setItem("avaliacoesPH",JSON.stringify(avaliacoes));
+
+mostrarAvaliacoes();
+
+document.getElementById("nomeCliente").value="";
+document.getElementById("comentarioCliente").value="";
+
+}
+
+function mostrarAvaliacoes(){
+
+var lista = document.getElementById("listaAvaliacoes");
+
+if(!lista) return;
+
+var avaliacoes = JSON.parse(localStorage.getItem("avaliacoesPH")) || [];
+
+lista.innerHTML = "";
+
+avaliacoes.slice().reverse().forEach(function(av){
+
+var estrelas = "⭐".repeat(parseInt(av.nota));
+
+var div = document.createElement("div");
+div.className="review";
+
+div.innerHTML = `
+<strong>${av.nome}</strong>
+<p>${estrelas}</p>
+<p>"${av.comentario}"</p>
+`;
+
+lista.appendChild(div);
+
+});
+
+}
+
+// garante que o DOM carregou antes de executar
+
+document.addEventListener("DOMContentLoaded", function(){
+mostrarAvaliacoes();
+verificarFuncionamento();
+});
+
+function verificarFuncionamento(){
+const agora = new Date();
+const hora = agora.getHours();
+const status = document.getElementById("statusFuncionamento");
+
+if(!status) return;
+
+if(hora >= 8 && hora < 18){
+status.innerHTML = "🟢 Aberto agora";
+status.style.color = "green";
+}else{
+status.innerHTML = "🔴 Fechado agora";
+status.style.color = "red";
+}
+}
+
+</script>
+
+</body>
+</html>
